@@ -258,10 +258,222 @@ def weave_spells(spell_a, spell_b):
 spell_a = Node('A', Node('C', Node('E')))
 spell_b = Node('B', Node('D', Node('F')))
 
-print_linked_list(weave_spells(spell_a, spell_b))
+#print_linked_list(weave_spells(spell_a, spell_b))
 
 """
 Example Output:
 
 A -> B -> C -> D -> E -> F
 """
+
+"""
+Abby Lee of Dance Moms is looking for the perfect song to choreograph a group routine to and needs a song of a specified length. Given a specific song length length and a list of song lengths playlist sorted in ascending order, use the binary search algorithm to return the index of the song in playlist with length. If no song with the target length exists, return -1.
+
+"""
+
+def find_perfect_song(playlist, length):
+    left = 0
+    right = len(playlist) -1
+    mid = len(playlist) // 2
+
+    while left <= right:
+        if playlist[mid] == length:
+            return mid
+        elif playlist[mid] < length:
+            left = mid + 1
+        else:
+            right = mid - 1
+        mid = (left + right) // 2
+    return -1
+
+# print(find_perfect_song([101, 102, 103, 104, 105], 103))
+# print(find_perfect_song([201, 202, 203, 204, 205], 206))
+"""
+Example Output:
+2
+-1
+"""
+
+"""
+Your favorite artist is doing a short residency in your city and you're hoping to attend one of their concerts! But because of school, you're only free one day this month 😭. Given a sorted list of integers tour_dates representing the days this month your favorite artist is playing, and an integer available representing the day you are available, write a recursive function can_attend() that returns True if you will be able to attend one of their concerts (some date in tour_dates matches available) and False otherwise.
+
+Your solution must have O(log n) time complexity.
+"""
+
+def can_attend(tour_dates, available):
+    def check(dates, choice, left, right, mid):
+        if right < left:
+            return False
+        if dates[mid] == choice:
+            return True
+        if dates[mid] < choice:
+            return check(dates, choice, mid+1, right, (mid+1+right)//2)
+        else:
+            return check(dates, choice, left, mid-1, (mid-1+left)//2)
+    return check(tour_dates, available, 0, len(tour_dates)-1, len(tour_dates) //2)
+
+# print(can_attend([1, 3, 7, 10, 12], 12))
+# print(can_attend([1, 3, 7, 10, 12], 5))
+
+"""
+Example Output:
+
+True
+False
+"""
+
+"""
+Given a non-negative integer x, use binary search to return the square root of x rounded down to the nearest integer. The returned integer should be non-negative as well.
+
+You may not use any built-in exponent function or operator. You may not use any external libraries like math.
+
+For example, do not use pow(x, 0.5) or x ** 0.5.
+Evaluate the time and space complexity of your solution. Define your variables and provide a rationale for why you believe your solution has the stated time and space complexity.
+
+"""
+def my_sqrt(x):
+    left = 0
+    right = x
+    mid = x // 2
+
+    while left <= right:
+        if mid * mid == x:
+            return mid
+        if mid * mid < x:
+            left = mid + 1
+        else:
+         right = mid -1
+        mid = (left + right) // 2
+    return left - 1
+
+# space complexity O(n) time O(log n)
+# print(my_sqrt(4))
+# print(my_sqrt(8))
+
+"""
+Example Output:
+
+2
+2
+Example 2 Explanation: The square root of 8 is 2.82842..., and since we round it down 
+to the nearest integer, the answer is 2. 
+"""
+
+
+"""
+You're helping manage a music tour, and you have an array of integers group_sizes where each element represents a group of friends attending tonight's concert together. The artist has time to meet two sets of fans backstage before the show. You want to choose two groups such that the combined number of people is the highest possible while still strictly below a threshold room_capacity. Given the list group_sizes and integer room_capacity, use binary search to return the maximum sum of two distinct groups in group_sizes where the sum is less than room_capacity. If no such pair exists, return -1.
+
+Evaluate the time and space complexity of your solution. Define your variables and provide a rationale for why you believe your solution has the stated time and space complexity.
+"""
+def get_group_sum(group_sizes, room_capacity):
+    group_sizes.sort()
+    left = 0
+    right = len(group_sizes) - 1
+    mx = -1
+    while left <= right:
+        mid = (left + right) // 2
+        if group_sizes[left] + group_sizes[mid] < room_capacity and group_sizes[left] + group_sizes[mid] > mx:
+            mx = group_sizes[left] + group_sizes[mid]
+        
+
+
+    return mx
+
+# print(get_group_sum([1,20,10,14,3,5,4,2], 12))
+# print(get_group_sum([10,20,30], 15))
+
+"""
+print(get_group_sum([1,20,10,14,3,5,4,2], 12))
+print(get_group_sum([10,20,30], 15))
+"""
+
+"""
+You're working as a music producer and have two tracks track1 and track2, each represented by a sorted list of pitch values. Using the divide-and-conquer approach, merge the pitch values into a single, sorted sequence and return the resulting list.
+
+Evaluate the time and space complexity of your solution. Define your variables and provide a rationale for why you believe your solution has the stated time and space complexity.
+"""
+
+def merged_tracks(track1, track2):
+    merged = []
+    tr1 = 0
+    tr2 = 0
+
+    while tr1 < len(track1) and tr2 < len(track2):
+        if track1[tr1] < track2[tr2]:
+            merged.append(track1[tr1])
+            tr1 += 1
+        elif track1[tr1] > track2[tr2]:
+            merged.append(track2[tr2])
+            tr2 += 1
+        else:
+            merged.append(track2[tr2])
+            merged.append(track1[tr1])
+            tr2 += 1
+            tr1 += 1
+    while tr1 < len(track1):
+        merged.append(track1[tr1])
+        tr1+=1
+    while tr2 < len(track2):
+        merged.append(track2[tr2])
+        tr2+=1
+    return merged
+# time and space complexity O(n)
+track1 = [1, 3, 5]
+track2 = [2, 4, 6]
+track3 = [10, 20]
+track4 = [15, 30]
+
+# print(merged_tracks(track1, track2))
+# print(merged_tracks(track3, track4))
+
+"""
+Given a list of strings playlist, use merge sort to write a recursive merge_sort_playlist() function that accepts that returns the list of songs sorted in alphabetical order.
+
+Pseudocode has been provided for you
+"""
+def merge_sort_helper(left_arr, right_arr):
+    # Create an empty list to store merged result list
+    # Use pointers to iterate through left_arr and right_arr
+        # Compare their elements, and add the smaller element to result list
+        # Increment pointer of list with smaller element
+    # Add any remaining elements from the left half
+    # Add any remaining elements from the right half
+    # Return the merged list
+    merged = []
+    left = 0
+    right = 0
+    while left < len(left_arr) and right < len(right_arr):
+        if left_arr[left] <= right_arr[right]:
+            merged.append(left_arr[left])
+            left += 1
+        else:
+            merged.append(right_arr[right])
+            right += 1
+    while left < len(left_arr):
+        merged.append(left_arr[left])
+        left += 1
+    while right < len(right_arr):
+        merged.append(right_arr[right])
+        right += 1
+    return merged
+def merge_sort_playlist(playlist):
+    # Base Case: 
+    # If the list has 1 or 0 elements, it's already sorted
+
+    # Recursive Cases:
+    # Divide the list into two halves
+    # Merge sort first half
+    # Merge sort second half
+    # Use the recursive helper to merge the sorted halves (pass in sorted left half, and sorted right half)
+    # Return the merged list 
+
+    if len(playlist) <= 1:
+        return playlist
+    lefthalf = merge_sort_playlist(playlist[:len(playlist)//2])
+
+    righthalf = merge_sort_playlist(playlist[len(playlist)//2:])
+
+    return merge_sort_helper(lefthalf,righthalf)
+
+print(merge_sort_playlist(["Formation", "Crazy in Love", "Halo"]))
+print(merge_sort_playlist(["Single Ladies", "Love on Top", "Irreplaceable"]))
